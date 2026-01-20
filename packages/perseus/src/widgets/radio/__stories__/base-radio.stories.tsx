@@ -1,7 +1,7 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
-import {generateChoice} from "../__tests__/base-radio.testdata";
+import { generateChoice } from "../__tests__/base-radio.testdata";
 import BaseRadio from "../base-radio";
 
 type StoryArgs = {
@@ -54,7 +54,7 @@ const defaultProps = {
     // an object with two keys: `checked` and `crossedOut`. Each contains
     // an array of boolean values, specifying the new checked and
     // crossed-out value of each choice.
-    onChange: action("changed"),
+    onChange: fn(),
 } as const;
 
 export const Interactive = (args: StoryArgs): React.ReactElement => {

@@ -1,5 +1,5 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import Choice from "../choice";
 
@@ -35,7 +35,7 @@ const defaultProps = {
     showCorrectness: false,
     multipleSelect: false,
     previouslyAnswered: false,
-    onChange: action("changed"),
+    onChange: fn(),
 } as const;
 
 export default {

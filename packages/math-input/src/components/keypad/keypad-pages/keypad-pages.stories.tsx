@@ -1,6 +1,6 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
-import {INITIAL_VIEWPORTS} from "storybook/viewport";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import GeometryInputPage from "./geometry-page";
 import NumbersPage from "./numbers-page";
@@ -18,12 +18,12 @@ export default {
 };
 
 export const NumericInput = (): React.ReactElement => (
-    <NumbersPage onClickKey={action("onClickKey")} />
+    <NumbersPage onClickKey={fn()} />
 );
 
 export const PreAlgebraInput = (): React.ReactElement => (
     <PrealgebraInputPage
-        onClickKey={action("onClickKey")}
+        onClickKey={fn()}
         preAlgebra={true}
         logarithms={true}
         basicRelations={true}
@@ -32,5 +32,5 @@ export const PreAlgebraInput = (): React.ReactElement => (
 );
 
 export const TrigonometryInput = (): React.ReactElement => (
-    <GeometryInputPage onClickKey={action("onClickKey")} />
+    <GeometryInputPage onClickKey={fn()} />
 );

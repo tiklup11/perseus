@@ -2,10 +2,10 @@ import {
     StatefulKeypadContextProvider,
     KeypadContext,
 } from "@khanacademy/keypad-context";
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
-import {KeypadInput, MobileKeypad} from "./index";
+import { KeypadInput, MobileKeypad } from "./index";
 
 export default {
     title: "Math Input/Full Mobile Math Input",
@@ -97,7 +97,7 @@ const Basic = ({keypadElement, setKeypadElement}) => {
                     }
                 }}
                 onDismiss={() => {}}
-                onAnalyticsEvent={async (e) => action("onAnalyticsEvent")(e)}
+                onAnalyticsEvent={async (e) => fn()(e)}
             />
         </div>
     );

@@ -1,9 +1,9 @@
-import {ApiOptions} from "@khanacademy/perseus";
-import {action} from "storybook/actions";
+import { ApiOptions } from "@khanacademy/perseus";
+import { fn } from "@storybook/test";
 
 import PlotterEditor from "../plotter-editor";
 
-import type {StoryObj} from "@storybook/react-vite";
+import type { StoryObj } from "@storybook/react-vite";
 
 const meta = {
     title: "Widgets/Plotter/Editor Demo",
@@ -15,7 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
-        onChange: action("onChange"),
+        onChange: fn(),
         apiOptions: ApiOptions.defaults,
         categories: ["0", "1", "2"],
         plotDimensions: [300, 300],

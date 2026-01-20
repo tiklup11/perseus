@@ -1,5 +1,5 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import BlurInput from "../blur-input";
 
@@ -14,7 +14,7 @@ export const Default = (): React.ReactElement => {
         <BlurInput
             value={value}
             onChange={(newValue) => {
-                action("onChange")(newValue);
+                fn()(newValue);
                 setValue(newValue);
             }}
         />

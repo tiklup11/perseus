@@ -1,12 +1,12 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import KeyConfigs from "../../data/key-configs";
-import {mockStrings} from "../../strings";
+import { mockStrings } from "../../strings";
 
-import {KeypadButton} from "./keypad-button";
+import { KeypadButton } from "./keypad-button";
 
-import type {KeypadButtonProps} from "./keypad-button";
+import type { KeypadButtonProps } from "./keypad-button";
 
 const keyConfigs = KeyConfigs(mockStrings);
 
@@ -46,7 +46,7 @@ export const Default = ({
             <KeypadButton
                 keyConfig={keyConfig}
                 coord={coord}
-                onClickKey={action("pressed")}
+                onClickKey={fn()}
             />
         </div>
     </div>
@@ -75,7 +75,7 @@ export const AllButtons = ({
                 {key}
                 <KeypadButton
                     keyConfig={keyConfigs[key]}
-                    onClickKey={action("pressed")}
+                    onClickKey={fn()}
                     coord={[0, 0]}
                 />
             </div>

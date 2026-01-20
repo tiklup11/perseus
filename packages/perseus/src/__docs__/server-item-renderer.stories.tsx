@@ -1,9 +1,8 @@
-import * as React from "react";
-import {useState} from "react";
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
+import { useState } from "react";
 
-import {ServerItemRendererWithDebugUI} from "../../../../testing/server-item-renderer-with-debug-ui";
-import {storybookDependenciesV2} from "../../../../testing/test-dependencies";
+import { ServerItemRendererWithDebugUI } from "../../../../testing/server-item-renderer-with-debug-ui";
+import { storybookDependenciesV2 } from "../../../../testing/test-dependencies";
 import {
     itemWithNumericInput,
     itemWithLintingError,
@@ -12,9 +11,9 @@ import {
     itemWithMultipleNumericInputs,
     itemWithRadioAndExpressionWidgets,
 } from "../__testdata__/server-item-renderer.testdata";
-import {ServerItemRenderer} from "../server-item-renderer";
+import { ServerItemRenderer } from "../server-item-renderer";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Renderers/Server Item Renderer",
@@ -61,7 +60,7 @@ export const NumericInputWithInteractionCallback: Story = {
     args: {
         item: itemWithMultipleNumericInputs,
         apiOptions: {
-            interactionCallback: action("interactionCallback"),
+            interactionCallback: fn(),
         },
     },
 };
@@ -70,7 +69,7 @@ export const MultiWidgetWithInteractionCallback: Story = {
     args: {
         item: itemWithRadioAndExpressionWidgets,
         apiOptions: {
-            interactionCallback: action("interactionCallback"),
+            interactionCallback: fn(),
         },
     },
 };

@@ -1,8 +1,8 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import InputNumberEditor from "../input-number-editor";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
     title: "Widgets/Input Number/Editor Demo",
@@ -14,6 +14,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
-        onChange: action("onChange"),
+        onChange: fn(),
     },
 };

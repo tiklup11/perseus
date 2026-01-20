@@ -1,10 +1,10 @@
-import {StyleSheet, css} from "aphrodite";
+import { StyleSheet, css } from "aphrodite";
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import Marker from "../marker";
 
-import type {MarkerProps} from "../marker";
+import type { MarkerProps } from "../marker";
 
 type StoryArgs = Record<string, MarkerProps>;
 
@@ -41,10 +41,10 @@ export const Empty = (args: StoryArgs): React.ReactElement => {
         choices: [],
         label: "",
         onChange: (...args) => {
-            action("onChange")(...args);
+            fn()(...args);
         },
         onRemove: (...args) => {
-            action("onRemove")(...args);
+            fn()(...args);
         },
         x: 50,
         y: 50,
@@ -65,10 +65,10 @@ export const WithAnswers = (args: StoryArgs): React.ReactElement => {
         ],
         label: "Automotive",
         onChange: (...args) => {
-            action("onChange")(...args);
+            fn()(...args);
         },
         onRemove: (...args) => {
-            action("onRemove")(...args);
+            fn()(...args);
         },
         x: 50,
         y: 50,

@@ -1,8 +1,8 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import NumberLineEditor from "../number-line-editor";
 
-import type {StoryObj} from "@storybook/react-vite";
+import type { StoryObj } from "@storybook/react-vite";
 
 const meta = {
     title: "Widgets/Number Line/Editor Demo",
@@ -27,6 +27,6 @@ export const Default: Story = {
         divisionRange: [1, 12],
         correctX: -2.5,
         showTooltips: false,
-        onChange: action("onChange"),
+        onChange: fn(),
     },
 };

@@ -1,10 +1,10 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import FreeResponseEditor from "../free-response-editor";
 
-import type {PropsFor} from "@khanacademy/wonder-blocks-core";
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { PropsFor } from "@khanacademy/wonder-blocks-core";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 type StoryArgs = Record<any, any>;
 
@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
-        onChange: action("onChange"),
+        onChange: fn(),
     },
 };
 

@@ -1,5 +1,4 @@
-import * as React from "react";
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import NavigationPad from "./navigation-pad";
 
@@ -21,7 +20,7 @@ export default {
 export function basic() {
     return (
         <div style={{padding: 50}}>
-            <NavigationPad onClickKey={action("onClickKey")} />
+            <NavigationPad onClickKey={fn()} />
         </div>
     );
 }

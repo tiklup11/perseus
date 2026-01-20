@@ -1,11 +1,11 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
-import {ServerItemRendererWithDebugUI} from "../../../../../../testing/server-item-renderer-with-debug-ui";
+import { ServerItemRendererWithDebugUI } from "../../../../../../testing/server-item-renderer-with-debug-ui";
 import Behavior from "../behavior";
 
-import type {PreferredPopoverDirection} from "../behavior";
-import type {Meta} from "@storybook/react-vite";
+import type { PreferredPopoverDirection } from "../behavior";
+import type { Meta } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Widgets/Label Image/Widget Internal Components/Behavior",
@@ -35,7 +35,7 @@ export const Default = (): React.ReactNode => {
             hideChoicesFromInstructions={state.hideChoicesFromInstructions}
             preferredPopoverDirection={state.preferredPopoverDirection}
             onChange={(newState) => {
-                action("onChange")(newState);
+                fn()(newState);
                 setState({...state, ...newState});
             }}
         />

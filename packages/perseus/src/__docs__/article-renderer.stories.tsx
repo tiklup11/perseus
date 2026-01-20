@@ -1,6 +1,6 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
-import {ArticleRendererWithDebugUI} from "../../../../testing/article-renderer-with-debug-ui";
+import { ArticleRendererWithDebugUI } from "../../../../testing/article-renderer-with-debug-ui";
 import {
     singleSectionArticle,
     multiSectionArticle,
@@ -8,7 +8,7 @@ import {
     multiSectionArticleWithExpression,
 } from "../__testdata__/article-renderer.testdata";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Renderers/Article Renderer",
@@ -39,7 +39,7 @@ export const ExpressionArticle: Story = {
     args: {
         json: articleSectionWithExpression,
         apiOptions: {
-            onFocusChange: action("onFocusChange"),
+            onFocusChange: fn(),
         },
     },
 };

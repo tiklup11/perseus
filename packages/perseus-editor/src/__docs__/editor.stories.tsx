@@ -1,17 +1,16 @@
-/* eslint-disable react/prop-types */
-import {ApiOptions} from "@khanacademy/perseus";
+import { ApiOptions } from "@khanacademy/perseus";
 import {
     generateInteractiveGraphWidget,
     type PerseusRenderer,
 } from "@khanacademy/perseus-core";
-import {View} from "@khanacademy/wonder-blocks-core";
+import { View } from "@khanacademy/wonder-blocks-core";
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
-import {Editor} from "..";
+import { Editor } from "..";
 import SplitView from "../../../../testing/split-view";
-import {question1} from "../__testdata__/numeric-input.testdata";
-import {registerAllWidgetsAndEditorsForTesting} from "../util/register-all-widgets-and-editors-for-testing";
+import { question1 } from "../__testdata__/numeric-input.testdata";
+import { registerAllWidgetsAndEditorsForTesting } from "../util/register-all-widgets-and-editors-for-testing";
 
 // This is to address timing - Perseus widget editor registry accessed before initialization!
 registerAllWidgetsAndEditorsForTesting();
@@ -75,7 +74,7 @@ export const DemoInteractiveGraph = (): React.ReactElement => {
                             // TODO(LEMS-2656): remove TS suppression
                             onChange={
                                 ((props: Partial<PerseusRenderer>) => {
-                                    action("onChange")(props);
+                                    fn()(props);
                                     if (props.content) {
                                         setContent(props.content);
                                     } else if (props.widgets) {

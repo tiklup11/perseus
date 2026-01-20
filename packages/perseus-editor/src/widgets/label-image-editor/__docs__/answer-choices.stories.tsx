@@ -1,10 +1,10 @@
-import {StyleSheet, css} from "aphrodite";
+import { StyleSheet, css } from "aphrodite";
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import AnswerChoices from "../answer-choices";
 
-import type {AnswerChoicesProps} from "../answer-choices";
+import type { AnswerChoicesProps } from "../answer-choices";
 
 type StoryArgs = Record<string, AnswerChoicesProps>;
 
@@ -29,7 +29,7 @@ const Wrapper = (props: AnswerChoicesProps) => {
             <AnswerChoices
                 {...props}
                 onChange={(...args) => {
-                    action("onChange")(...args);
+                    fn()(...args);
                     props.onChange(...args);
                 }}
             />

@@ -1,18 +1,18 @@
-import {View} from "@khanacademy/wonder-blocks-core";
-import {Strut} from "@khanacademy/wonder-blocks-layout";
+import { View } from "@khanacademy/wonder-blocks-core";
+import { Strut } from "@khanacademy/wonder-blocks-layout";
 import {
     semanticColor,
     sizing,
     spacing,
 } from "@khanacademy/wonder-blocks-tokens";
-import {Body, LabelLarge} from "@khanacademy/wonder-blocks-typography";
-import {StyleSheet} from "aphrodite";
+import { Body, LabelLarge } from "@khanacademy/wonder-blocks-typography";
+import { StyleSheet } from "aphrodite";
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
-import {testDependenciesV2} from "../../../../../testing/test-dependencies";
+import { testDependenciesV2 } from "../../../../../testing/test-dependencies";
 import EditorPageWithStorybookPreview from "../../__docs__/editor-page-with-storybook-preview";
-import {interactiveGraphQuestionBuilder} from "../../__testdata__/interactive-graph-question-builder";
+import { interactiveGraphQuestionBuilder } from "../../__testdata__/interactive-graph-question-builder";
 import {
     angleWithStartingCoordsQuestion,
     circleWithStartingCoordsQuestion,
@@ -30,17 +30,17 @@ import {
     sinusoidWithStartingCoordsAndPiTicksQuestion,
     unlimitedPolygonWithCorrectAnswerQuestion,
 } from "../../__testdata__/interactive-graph.testdata";
-import {EditorPage} from "../../index";
-import {registerAllWidgetsAndEditorsForTesting} from "../../util/register-all-widgets-and-editors-for-testing";
+import { EditorPage } from "../../index";
+import { registerAllWidgetsAndEditorsForTesting } from "../../util/register-all-widgets-and-editors-for-testing";
 import InteractiveGraphEditor from "../interactive-graph-editor/interactive-graph-editor";
 
-import type {DeviceType} from "@khanacademy/perseus";
+import type { DeviceType } from "@khanacademy/perseus";
 import type {
     Hint,
     PerseusAnswerArea,
     PerseusRenderer,
 } from "@khanacademy/perseus-core";
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // This is to address timing - Perseus widget editor registry accessed before initialization!
 registerAllWidgetsAndEditorsForTesting();
@@ -52,7 +52,7 @@ const meta: Meta = {
 } satisfies Meta<typeof InteractiveGraphEditor>;
 export default meta;
 
-const onChangeAction = action("onChange");
+const onChangeAction = fn();
 
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};

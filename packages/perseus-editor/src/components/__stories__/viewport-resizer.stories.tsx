@@ -1,10 +1,10 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import ViewportResizer from "../viewport-resizer";
 
-import type {DeviceType} from "@khanacademy/perseus";
-import type {Meta, StoryFn} from "@storybook/react-vite";
+import type { DeviceType } from "@khanacademy/perseus";
+import type { Meta, StoryFn } from "@storybook/react-vite";
 
 const meta: Meta<typeof ViewportResizer> = {
     component: ViewportResizer,
@@ -20,7 +20,7 @@ export const Controlled: Story = () => {
         <ViewportResizer
             deviceType={deviceType}
             onViewportSizeChanged={(newDeviceType) => {
-                action("onViewportSizeChanged")(newDeviceType);
+                fn()(newDeviceType);
                 setDeviceType(newDeviceType);
             }}
         />

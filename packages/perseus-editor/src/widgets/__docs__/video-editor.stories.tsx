@@ -2,16 +2,16 @@ import {
     generateTestPerseusRenderer,
     generateVideoWidget,
 } from "@khanacademy/perseus-core";
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import EditorPageWithStorybookPreview from "../../__docs__/editor-page-with-storybook-preview";
-import {registerAllWidgetsAndEditorsForTesting} from "../../util/register-all-widgets-and-editors-for-testing";
+import { registerAllWidgetsAndEditorsForTesting } from "../../util/register-all-widgets-and-editors-for-testing";
 import VideoEditor from "../video-editor/video-editor";
 
-import {PROD_EDITOR_WIDTH} from "./utils";
+import { PROD_EDITOR_WIDTH } from "./utils";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // This is to address timing - Perseus widget editor registry accessed before initialization!
 registerAllWidgetsAndEditorsForTesting();
@@ -26,7 +26,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
-        onChange: action("onChange"),
+        onChange: fn(),
     },
 };
 

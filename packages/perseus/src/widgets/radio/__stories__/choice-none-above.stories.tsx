@@ -1,5 +1,5 @@
+import { fn } from "@storybook/test";
 import * as React from "react";
-import {action} from "storybook/actions";
 
 import ChoiceNoneAbove from "../choice-none-above";
 
@@ -32,7 +32,7 @@ const ChoiceDefaults = {
     crossedOut: false,
     previouslyAnswered: false,
     apiOptions: {},
-    onChange: action("changed"),
+    onChange: fn(),
 } as const;
 
 export const Example = (args: StoryArgs): React.ReactElement => {
