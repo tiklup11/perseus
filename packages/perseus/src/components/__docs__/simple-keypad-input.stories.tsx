@@ -1,16 +1,16 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import SimpleKeypadInput from "../simple-keypad-input";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Components/Simple Keypad Input",
     component: SimpleKeypadInput,
     args: {
-        onChange: action("onChange"),
-        onFocus: action("onFocus"),
-        onBlur: action("onBlur"),
+        onChange: fn(),
+        onFocus: fn(),
+        onBlur: fn(),
     },
 };
 export default meta;

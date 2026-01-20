@@ -1,15 +1,15 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import RangeInput from "../range-input";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Components/Range Input",
     component: RangeInput,
     args: {
         value: [],
-        onChange: action("onChange"),
+        onChange: fn(),
     },
 };
 export default meta;

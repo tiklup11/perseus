@@ -1,16 +1,16 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import TextInput from "../text-input";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Components/Text Input",
     component: TextInput,
     args: {
-        onChange: action("onChange"),
-        onBlur: action("onBlur"),
-        onFocus: action("onFocus"),
+        onChange: fn(),
+        onBlur: fn(),
+        onFocus: fn(),
     },
 };
 export default meta;

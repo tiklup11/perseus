@@ -1,16 +1,15 @@
-import * as React from "react";
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import TextListEditor from "../text-list-editor";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Components/Text List Editor",
     component: TextListEditor,
     args: {
         options: ["Test option 1", "Test option 2", "Test option 3"],
-        onChange: action("onChange"),
+        onChange: fn(),
     },
     decorators: [
         (Story) => (

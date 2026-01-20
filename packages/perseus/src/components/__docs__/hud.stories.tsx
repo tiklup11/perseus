@@ -1,8 +1,8 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import Hud from "../hud";
 
-import type {StoryObj, Meta} from "@storybook/react-vite";
+import type { StoryObj, Meta } from "@storybook/react-vite";
 
 type Story = StoryObj<typeof Hud>;
 
@@ -13,7 +13,7 @@ const meta: Meta = {
         enabled: true,
         fixedPosition: false,
         message: "Test message",
-        onClick: action("onClick"),
+        onClick: fn(),
     },
 };
 export default meta;

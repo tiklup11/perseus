@@ -1,8 +1,8 @@
-import {action} from "storybook/actions";
+import { fn } from "@storybook/test";
 
 import MathInput from "../math-input";
 
-import type {Meta, StoryObj} from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta = {
     title: "Components/Math Input",
@@ -19,7 +19,7 @@ const meta: Meta = {
         },
         convertDotToTimes: false,
         value: "",
-        onChange: action("onChange"),
+        onChange: fn(),
         analytics: {onAnalyticsEvent: () => Promise.resolve()},
         labelText: "Math input",
     },
