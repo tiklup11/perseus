@@ -1,5 +1,12 @@
 # @khanacademy/perseus-editor
 
+## 28.9.1
+
+### Patch Changes
+
+-   Updated dependencies [[`5756410e90`](https://github.com/Khan/perseus/commit/5756410e90b0302db641a0c14f03f40d66441ca2)]:
+    -   @khanacademy/perseus@73.2.0
+
 ## 28.9.0
 
 ### Minor Changes

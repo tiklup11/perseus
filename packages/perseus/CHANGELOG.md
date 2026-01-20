@@ -1,5 +1,11 @@
 # @khanacademy/perseus
 
+## 73.2.0
+
+### Minor Changes
+
+-   [#3178](https://github.com/Khan/perseus/pull/3178) [`5756410e90`](https://github.com/Khan/perseus/commit/5756410e90b0302db641a0c14f03f40d66441ca2) Thanks [@mahtabsabet](https://github.com/mahtabsabet)! - Fix JIPT localization for graphie labels
+
 ## 73.1.0
 
 ### Minor Changes
