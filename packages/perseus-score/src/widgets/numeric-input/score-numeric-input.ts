@@ -1,9 +1,9 @@
-import {getDecimalSeparator} from "@khanacademy/perseus-core";
+import { getDecimalSeparator } from "@khanacademy/perseus-core";
 
 import KhanAnswerTypes from "../../util/answer-types";
-import {parseTex} from "../../util/tex-wrangler";
+import { parseTex } from "../../util/tex-wrangler";
 
-import type {Score} from "../../util/answer-types";
+import type { Score } from "../../util/answer-types";
 import type {
     PerseusNumericInputRubric,
     PerseusNumericInputUserInput,
@@ -132,18 +132,18 @@ function scoreNumericInput(
         | undefined = rubric.answers
         .map((answer) => {
             const validateFn = createValidator(answer);
-            const score = validateFn(
-                maybeParsePercentInput(localValue, normalizedAnswerExpected),
-            );
+            const valToGrade = maybeParsePercentInput(localValue, normalizedAnswerExpected);
+            const score = validateFn(valToGrade);
             return {...answer, score};
         })
         .find((answer) => {
             // NOTE: "answer.score.correct" indicates a match via the validate function.
             //       It does NOT indicate that the answer itself is correct.
-            return (
+            const isMatch = (
                 answer.score.correct ||
                 (answer.status === "correct" && answer.score.empty)
             );
+            return isMatch;
         });
 
     const result: Score =

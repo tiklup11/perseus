@@ -1,20 +1,19 @@
 import * as PerseusLinter from "@khanacademy/perseus-linter";
-import Tooltip, {TooltipContent} from "@khanacademy/wonder-blocks-tooltip";
+import Tooltip, { TooltipContent } from "@khanacademy/wonder-blocks-tooltip";
 import * as React from "react";
-import {forwardRef, useId, useImperativeHandle} from "react";
-import _ from "underscore";
+import { forwardRef, useId, useImperativeHandle } from "react";
 
-import {PerseusI18nContext} from "../../components/i18n-context";
+import { PerseusI18nContext } from "../../components/i18n-context";
 import TextInput from "../../components/text-input";
-import {ClassNames as ApiClassNames} from "../../perseus-api";
+import { ClassNames as ApiClassNames } from "../../perseus-api";
 import Renderer from "../../renderer";
 import Util from "../../util";
 
-import type {Focusable} from "../../types";
-import type {LinterContextProps} from "@khanacademy/perseus-linter";
-import type {StyleType} from "@khanacademy/wonder-blocks-core";
+import type { Focusable } from "../../types";
+import type { LinterContextProps } from "@khanacademy/perseus-linter";
+import type { StyleType } from "@khanacademy/wonder-blocks-core";
 
-const {captureScratchpadTouchStart} = Util;
+const { captureScratchpadTouchStart } = Util;
 
 type Props = {
     value: string;
@@ -48,8 +47,8 @@ const InputWithExamples = forwardRef<Focusable, Props>(
     function InputWithExamples(
         {
             shouldShowExamples = true,
-            onFocus = () => {},
-            onBlur = () => {},
+            onFocus = () => { },
+            onBlur = () => { },
             disabled = false,
             linterContext = PerseusLinter.linterContextDefault,
             className = "",
@@ -103,10 +102,10 @@ const InputWithExamples = forwardRef<Focusable, Props>(
             const examplesAria = shouldShowExamples
                 ? `${props.examples[0]}
                    ${props.examples.slice(1).join(", or\n")}`
-                      .replace(/\*/g, "")
-                      .replace(/\$/g, "")
-                      .replace(/\\ \\text{pi}/g, " pi")
-                      .replace(/\\ /g, " and ")
+                    .replace(/\*/g, "")
+                    .replace(/\$/g, "")
+                    .replace(/\\ \\text{pi}/g, " pi")
+                    .replace(/\\ /g, " and ")
                 : "";
 
             const inputProps = {
@@ -131,7 +130,7 @@ const InputWithExamples = forwardRef<Focusable, Props>(
             return (
                 <>
                     <TextInput {...inputProps} />
-                    <span id={ariaId} style={{display: "none"}}>
+                    <span id={ariaId} style={{ display: "none" }}>
                         {examplesAria}
                     </span>
                 </>
@@ -160,12 +159,12 @@ const InputWithExamples = forwardRef<Focusable, Props>(
             props.examples.length <= 2
                 ? props.examples.join(" ")
                 : props.examples
-                      .map((example, index) => {
-                          return index === 0 && example.startsWith("**")
-                              ? `${example}\n`
-                              : `- ${example}`;
-                      })
-                      .join("\n");
+                    .map((example, index) => {
+                        return index === 0 && example.startsWith("**")
+                            ? `${example}\n`
+                            : `- ${example}`;
+                    })
+                    .join("\n");
 
         // Display the examples when they are enabled (shouldShowExamples) and the input is focused.
         const showExamplesTooltip = shouldShowExamples && inputFocused;
@@ -174,7 +173,7 @@ const InputWithExamples = forwardRef<Focusable, Props>(
             <Tooltip
                 content={renderTooltipContent()}
                 opened={showExamplesTooltip}
-                placement="bottom"
+                placement="right"
             >
                 {renderInput()}
             </Tooltip>
