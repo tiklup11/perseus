@@ -1,5 +1,4 @@
 import * as PerseusLinter from "@khanacademy/perseus-linter";
-import Tooltip, { TooltipContent } from "@khanacademy/wonder-blocks-tooltip";
 import * as React from "react";
 import { forwardRef, useId, useImperativeHandle } from "react";
 
@@ -97,7 +96,7 @@ const InputWithExamples = forwardRef<Focusable, Props>(
             setInputFocused(false);
         };
 
-        const renderInput = () => {
+        const renderInputWithTooltip = () => {
             // Generate the provided examples in simple language for screen readers.
             const examplesAria = shouldShowExamples
                 ? `${props.examples[0]}
@@ -128,31 +127,27 @@ const InputWithExamples = forwardRef<Focusable, Props>(
                 spellCheck: "false",
             };
             return (
-                <>
+                <div style={{ display: "inline-block", position: "relative" }}>
                     <TextInput {...inputProps} />
                     <span id={ariaId} style={{ display: "none" }}>
                         {examplesAria}
                     </span>
-                </>
+                    {shouldShowExamples && inputFocused && (
+                        <div className="perseus-tooltip-shadcn">
+                            <Renderer
+                                content={examplesContent}
+                                linterContext={PerseusLinter.pushContextStack(
+                                    linterContext,
+                                    "input-with-examples",
+                                )}
+                                strings={context.strings}
+                            />
+                        </div>
+                    )}
+                </div>
             );
         };
 
-        const renderTooltipContent = () => {
-            return (
-                <TooltipContent>
-                    <div id={id} className="input-with-examples-tooltip">
-                        <Renderer
-                            content={examplesContent}
-                            linterContext={PerseusLinter.pushContextStack(
-                                linterContext,
-                                "input-with-examples",
-                            )}
-                            strings={context.strings}
-                        />
-                    </div>
-                </TooltipContent>
-            );
-        };
         // Display the examples as a string when there are less than or equal to 2 examples.
         // Otherwise, display the examples as a list.
         const examplesContent =
@@ -166,18 +161,7 @@ const InputWithExamples = forwardRef<Focusable, Props>(
                     })
                     .join("\n");
 
-        // Display the examples when they are enabled (shouldShowExamples) and the input is focused.
-        const showExamplesTooltip = shouldShowExamples && inputFocused;
-
-        return (
-            <Tooltip
-                content={renderTooltipContent()}
-                opened={showExamplesTooltip}
-                placement="right"
-            >
-                {renderInput()}
-            </Tooltip>
-        );
+        return renderInputWithTooltip();
     },
 );
 
