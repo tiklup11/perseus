@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "perseus-flow-architecture.md",
+                "file": "perseus-tools-guide.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "perseus-flow-architecture"
+              "title": "perseus-tools-guide"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "perseus-flow-architecture.md",
+                "file": "perseus-tools-guide.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for perseus-flow-architecture"
+              "title": "Backlinks for perseus-tools-guide"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "perseus-flow-architecture.md",
+                "file": "perseus-tools-guide.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from perseus-flow-architecture"
+              "title": "Outgoing links from perseus-tools-guide"
             }
           },
           {
@@ -156,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "perseus-flow-architecture.md",
+                "file": "perseus-tools-guide.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of perseus-flow-architecture"
+              "title": "Outline of perseus-tools-guide"
             }
           }
         ]
@@ -185,8 +185,9 @@
   },
   "active": "0a4b73ef3aeeb28b",
   "lastOpenFiles": [
-    "widgets/README.md",
     "perseus-flow-architecture.md",
+    "perseus-tools-guide.md",
+    "widgets/README.md",
     "widgets/radio.md",
     "widgets/interactive-graph.md",
     "widgets/numeric-input.md",
